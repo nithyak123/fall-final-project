@@ -1,15 +1,37 @@
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+
 public class Transaction {
 	private Order order;
 	private double price;
 	private LocalDateTime timestamp;
 	private boolean returned;
 
-public Transaction (Order order, double price, LocalDateTime timestamp) {}
+	public Transaction (Order order, LocalDateTime timestamp) {
+		this.order = order;
+		this.price = order.getTotal();
+		this.timestamp = timestamp;
+		returned = false;
+	}
 
-public Order getOrder() {return null;}
-public double getPrice() { return 0; }
-public LocalDateTime getTimestamp() { return null; }
-public boolean isReturned() { return false; }
-public void return(){}
-public String toString() { return null; }
+	public Order getOrder() {return order;}
+	public double getPrice() { return price; }
+	public LocalDateTime getTimestamp() { return timestamp; }
+	public boolean isReturned() {return returned; }
+	public boolean markReturned() {
+		if (returned) return false;
+		returned  = true;
+		return true;
+	}
+
+	@Override
+	public String toString() {
+		String full = "";
+		full =  "Order #" + order.getId() +  " - $" + String.format("%.2f", price)+  " - " + timestamp.format(DateTimeFormatter.ofPattern("HH:mm"));
+		if (returned){
+			full  = full + " [RETURNED]";
+		}
+		return full;
+	}
 }
