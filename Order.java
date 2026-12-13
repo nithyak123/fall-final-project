@@ -1,3 +1,6 @@
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Order{
 	private Item item;
 	private int quantity;
@@ -5,10 +8,29 @@ public class Order{
 	private int id;
 	private static int nextId = 1; // keep incrementing with every new object creation
 
-	public Order (Item item, int quantity) {}
-public int getQuantity() { return 0; }
-public Item getItem() { return null; }
-public LocalDateTime getTimestamp() { return null; }
-public int getId() { return 0; }
-public String toString() { return null; }
+	public Order (Item item, int quantity) {
+		this.item = item;
+		if (quantity < 1) throw new IllegalArgumentException("Quantity must be 1+");
+		this.quantity = quantity;
+		timestamp = LocalDateTime.now();
+		id = nextId++;
+	}
+    public int getQuantity() {
+		return quantity;
+	}
+    public Item getItem() { return item; }
+    public LocalDateTime getTimestamp() { return timestamp; }
+    public int getId() { return id; }
+
+	/**
+	 * calculates buyer purchasing multiple items
+	 * @return the total price of items considering if buyer brought multiple
+	 */
+	public double getTotal(){
+
+		return item.buy(quantity);
+	}
+
+	@Override
+    public String toString() { return "Order #" + id + ": " + quantity + "x " + item.getName() + " ($" + String.format("%.2f", getTotal())  + ") at " + timestamp.format(DateTimeFormatter.ofPattern("HH:mm")); }
 }
