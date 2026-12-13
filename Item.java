@@ -1,10 +1,50 @@
-public class Item extends Buyable{
-	private String name; 
-	private int price; 
+public class Item implements Buyable{
+	private final String name;
+	private double price;
 	private String description; 
-	
-	public String getName(){ return null; }
-	public int getPrice() { return null; }
-	public String getDescription() { return null; } 
-	public double buy(int quantity) { return 0.0; }
+
+	public Item (String name, double price, String description){
+		this.name = name;
+		this.price = price;
+		this.description = description;
+	}
+
+	public String getName(){ return name; }
+
+	@Override
+	public double getPrice() { return price; }
+	public void setPrice(double price){
+		this.price = price;
+	}
+	public String getDescription() { return description; }
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+
+	/**
+	 *
+	 * @param quantity the number of this item you would like to purchase
+	 * @throws IllegalArgumentException if quantity < 1
+	 * @return total price of items considering if user buying more than 1
+	 *
+	 */
+	@Override
+	public double buy(int quantity) {
+		if (quantity < 1){
+			//user can't buy zero or negative item
+			throw new IllegalArgumentException("You must purchase 1+ items.");
+		}
+		return quantity * price;
+	}
+
+	@Override
+	public String toString(){
+		return (name + "- $" + String.format("%.2f", price) + ": " + description);
+	}
+
+
+
+
+
 }
