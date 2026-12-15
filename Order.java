@@ -21,6 +21,7 @@ public class Order{
     public Item getItem() { return item; }
     public LocalDateTime getTimestamp() { return timestamp; }
     public int getId() { return id; }
+	public double getPrice() { return item.getPrice(); }
 
 	/**
 	 * calculates buyer purchasing multiple items

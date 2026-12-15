@@ -37,6 +37,13 @@ public class OrderQueue {
 	public int size() { 
         return orders.size(); 
     }
+    public double getTotalPrice(){
+        double totalPrice = 0;
+        for (Order order : orders) {
+            totalPrice += order.getPrice();
+        }
+        return totalPrice;
+    }
 	public void printOrders() {
         for (Order order : orders) {
             System.out.println(order);
