@@ -1,12 +1,48 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 public class OrderQueue {
-	private Queue<Order> orders = new LinkedList<>();
+	private Queue<Order> orders;
 	
-	public void enqueue(Order order) {}
-	public Order dequeue() { return null; }
-	public Order peek() { return null; }
-	public boolean cancel(int id) { return false; }
-	public boolean isEmpty() { return false; }
-	public int size() { return 0; }
-	public void printOrders() {}
-	public List<Order> getOrders() { return null; }
+    public OrderQueue() {
+        this.orders = new ArrayDeque<>();;
+    }
+
+	public void enqueue(Order order) {
+        orders.offer(order);
+    }
+	public Order dequeue() {
+         return orders.poll(); 
+    }
+	public Order peek() { 
+        return orders.peek(); 
+    }
+	public boolean cancel(int id) { 
+        Queue<Order> tempQueue = new ArrayDeque<>();
+        boolean found = false;
+        while (!orders.isEmpty()) {
+            Order order = orders.poll();
+            if (order.getId() == id) {
+                found = true;
+            } else {
+                tempQueue.offer(order);
+            }
+        }
+        orders = tempQueue;
+        return found;
+    }
+	public boolean isEmpty() { 
+        return false; 
+    }
+	public int size() { 
+        return orders.size(); 
+    }
+	public void printOrders() {
+        for (Order order : orders) {
+            System.out.println(order);
+        }
+    }
+	public Queue<Order> getOrders() { 
+        return orders; 
+    }
 }
