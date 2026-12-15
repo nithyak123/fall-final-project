@@ -18,7 +18,7 @@ public class Customer {
 	public boolean cancelOrder(int orderId) { 
         return queue.cancel(orderId);
     }
-	public Transaction executeOrder(Order order) { 
+	public Transaction executeOrder() {
         if (queue.isEmpty()){
             return null;
         }
@@ -29,17 +29,12 @@ public class Customer {
         return transaction;
     }
 	public boolean returnLastItem() { 
-        if (history.isEmpty()){
+        if (!history.returnRecent()){
             return false;
         }
-        Transaction recent = history.pop();
-        if ((!recent.isReturned())||recent.markReturned()){
-            recent.markReturned();
-            cashSpent -= recent.getPrice();
-            history.push(recent);
-            return true;
-        }
-        return false;
+
+        cashSpent -= history.peek().getPrice();
+        return true;
     }
 
 	public String getName() { 

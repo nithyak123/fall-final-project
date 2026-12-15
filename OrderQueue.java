@@ -32,7 +32,7 @@ public class OrderQueue {
         return found;
     }
 	public boolean isEmpty() { 
-        return false; 
+        return orders.isEmpty();
     }
 	public int size() { 
         return orders.size(); 
@@ -40,7 +40,7 @@ public class OrderQueue {
     public double getTotalPrice(){
         double totalPrice = 0;
         for (Order order : orders) {
-            totalPrice += order.getPrice();
+            totalPrice += order.getTotal();
         }
         return totalPrice;
     }

@@ -1,6 +1,6 @@
 public class App {
 	private Customer customer; 
-	private Items[] shop;
+	private Item[] shop;
 	
 	public static void main(String[] args) {
 	}
