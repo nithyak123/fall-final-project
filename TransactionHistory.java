@@ -50,7 +50,7 @@ public class TransactionHistory {
 	public void printTransactions() {
         for (Transaction transaction : stack) {
             System.out.println(transaction);
-            // TODO: consideration. goes from least to most recent; is this suitable?
+            // TODO: consideration. goes from least to most recent; is this suitable
         }
     }
 }
