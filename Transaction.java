@@ -8,10 +8,10 @@ public class Transaction {
 	private LocalDateTime timestamp;
 	private boolean returned;
 
-	public Transaction (Order order, LocalDateTime timestamp) {
+	public Transaction (Order order) {
 		this.order = order;
 		this.price = order.getTotal();
-		this.timestamp = timestamp;
+		this.timestamp = LocalDateTime.now();
 		returned = false;
 	}
 
