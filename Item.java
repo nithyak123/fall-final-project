@@ -3,18 +3,27 @@ public class Item implements Buyable{
 	private double price;
 	private String description; 
 
-	public Item (String name, double price, String description){
-		this.name = name;
-		this.price = price;
-		this.description = description;
+	public Item(String name, double price, String description) {
+    	if (name == null || name.trim().isEmpty()) {
+        	throw new IllegalArgumentException("Please input a valid name");
+    	}
+    	if (price < 0) {
+        	throw new IllegalArgumentException("Price must not be negative");
+    	}
+    	this.name = name;
+    	this.price = price;
+    	this.description = description;
 	}
 
 	public String getName(){ return name; }
 
 	@Override
 	public double getPrice() { return price; }
-	public void setPrice(double price){
-		this.price = price;
+	public void setPrice(double price) {
+    	if (price < 0) {
+        	throw new IllegalArgumentException("Price must not be negative");
+    	}
+    	this.price = price;
 	}
 	public String getDescription() { return description; }
 	public void setDescription(String description) {
@@ -39,12 +48,9 @@ public class Item implements Buyable{
 	}
 
 	@Override
-	public String toString(){
-		return (name + "- $" + String.format("%.2f", price) + ": " + description);
-	}
-
-
-
+	public String toString() {
+    return name + " - $" + String.format("%.2f", price) + ": " + description;
+}
 
 
 }
