@@ -1,5 +1,4 @@
 import java.util.Scanner;
-
 /**
  * Runs e-commerce simulation
  * Sets up shop, displays menu, takes in and reads user input, processes pending orders, handles user actions
@@ -10,6 +9,9 @@ public class App {
 	private Item[] shop;
 	private Scanner input;
 
+	/**
+	 * Constructor for App class
+	 */
 	public App() {
 		input = new Scanner(System.in);
 		shop = new Item[]{
@@ -22,10 +24,16 @@ public class App {
 	}
 
 
+	/**
+	 * main method
+	 */
 	public static void main(String[] args) {
 		new App().run();
 	}
 
+	/**
+	 * runs user interaction and option of choices
+	 */
 	public void run() {
 		boolean running = true;
 		while (running) {
@@ -67,11 +75,19 @@ public class App {
         + "! Total spent: $" + String.format("%.2f", customer.cashSpent()));
 	}
 
+	/**
+	 * displays customer available actions
+	 */
 	private void displayMenu() {
 		System.out.println("\n1. Browse \n2. View Item \n3. Buy \n4. Pending Orders");
 		System.out.println("5. Cancel order \n6. History \n7. Return last \n8. Quit");
 	}
 
+	/**
+	 * reads in String and converts to int
+	 * @param p prompt to display
+	 * @return number user entered
+	 */
 	private int readInt(String p) {
 		while (true) {
 			System.out.print(p);
@@ -83,7 +99,9 @@ public class App {
 		}
 	}
 
-
+	/**
+	 * triggers processing of customer order
+	 */
 	private void tick() {
 		Transaction done = customer.executeOrder();
 		if (done != null) {
@@ -91,7 +109,10 @@ public class App {
 		}
 	}
 
-
+	/**
+	 * customer item selection action
+	 * @return Item customer selected
+	 */
 	private Item chooseItem(){
 		browse();
 		int num = readInt("Item number: ");
@@ -102,6 +123,10 @@ public class App {
 		return shop[num - 1];
 	}
 
+	/**
+	 * customer buy action
+	 * creates new order and prints confirmation message
+	 */
 	private void buy(){
 		Item item = chooseItem();
 		int quantity = readInt("Quantity: ");
@@ -116,6 +141,9 @@ public class App {
 
 	}
 
+	/**
+	 * displays available items in shop
+	 */
 	private void browse(){
 		System.out.println();
 		for (int i = 0; i<shop.length; i++){
@@ -123,9 +151,16 @@ public class App {
 		}
 	}
 
+	/**
+	 * displays details of the item the customer selects
+	 */
 	private void viewItem(){
 		System.out.println(chooseItem());
 	}
+
+	/**
+	 * displays orders pending
+	 */
 	private void viewPending() {
 		if (customer.getOrderQueue().isEmpty()){
 			System.out.println("No pending orders.");
@@ -133,6 +168,10 @@ public class App {
 			customer.getOrderQueue().printOrders();
 		}
 	}
+
+	/**
+	 * customer cancel processing order action if available
+	 */
 	private void cancel() {
 		int id = readInt("Order Id to cancel: ");
 		if (customer.cancelOrder(id)){
@@ -141,6 +180,10 @@ public class App {
 			System.out.println("No pending order with that ID");
 		}
 	}
+
+	/**
+	 * customer view history action
+	 */
 	private void viewHistory() {
 		if (customer.getTransactionHistory().isEmpty()){
 			System.out.println("No history available.");
@@ -148,6 +191,10 @@ public class App {
 			customer.getTransactionHistory().printTransactions();
 		}
 	}
+
+	/**
+	 * customer returns their most recent purchase
+	 */
 	private void returnLast() {
 		if (customer.returnLastItem()){
 			System.out.println("Last item returned!");
