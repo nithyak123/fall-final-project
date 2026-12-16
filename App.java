@@ -26,6 +26,7 @@ public class App {
 
 	/**
 	 * main method
+	 * @param args not used
 	 */
 	public static void main(String[] args) {
 		new App().run();
@@ -147,7 +148,7 @@ public class App {
 	private void browse(){
 		System.out.println();
 		for (int i = 0; i<shop.length; i++){
-			System.out.println((i+1) + ". " + shop[i].getName());
+			System.out.println((i+1) + ". " + shop[i].getName() + " - $" + String.format("%.2f", shop[i].getPrice()));
 		}
 	}
 
