@@ -42,6 +42,9 @@ public class Customer {
 	public TransactionHistory getTransactionHistory() { 
         return history; 
     }
+    public String getName() {
+    return name;
+    }
 	public double cashSpent() { 
         return cashSpent;
     }
