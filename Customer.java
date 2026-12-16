@@ -35,7 +35,7 @@ public class Customer {
     /**
      * cancels pending order by ID
      * @param orderId order identified by unique id
-     * @return order cancelled by user
+     * @return true if the order was cancelled, false if not found
      */
 	public boolean cancelOrder(int orderId) { 
         return queue.cancel(orderId);
@@ -43,7 +43,7 @@ public class Customer {
 
     /**
      * execute order customer placed and adds new transaction onto history stack
-     * @return new transaction completed
+     * @return new transaction completed, or null if no orders are pending
      */
 	public Transaction executeOrder() {
         if (queue.isEmpty()){
