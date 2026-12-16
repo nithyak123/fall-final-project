@@ -48,9 +48,7 @@ public class TransactionHistory {
         return stack; 
     }
 	public void printTransactions() {
-        for (Transaction transaction : stack) {
-            System.out.println(transaction);
-            // TODO: consideration. goes from least to most recent; is this suitable
-        }
+        for (int i = stack.size() - 1; i>= 0 ; i--){
+        System.out.println(stack.get(i));
     }
-}
+}}
