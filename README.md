@@ -2,9 +2,9 @@
 
 Nithya Karambakkam and Arie Liang, Period 3 Data Structures & Algorithms
 ![All 60 tests passing](Pic1.png)
-(Pic2.png)
-(Pic3.png)
-(Pic4.png)
+![All 60 tests passing](Pic2.png)
+![All 60 tests passing](Pic3.png)
+![All 60 tests passing](Pic4.png)
 
 === Item / Buyable ===
 PASS  constructor stores name, price and description
