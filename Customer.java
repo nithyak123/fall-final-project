@@ -11,7 +11,10 @@ public class Customer {
         this.cashSpent = 0.0;
     }
 
-	public boolean placeOrder(Order order) { 
+	public boolean placeOrder(Order order) {
+        if (order == null) {
+            return false;
+        }
         queue.enqueue(order);
         return true;
     }

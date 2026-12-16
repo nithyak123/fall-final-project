@@ -58,7 +58,8 @@ public class App {
 					System.out.println("Pick number 1-8");
 			}
 		}
-		System.out.println("Store closing. Goodbye " + customer);
+		System.out.println("Store closing. Goodbye " + customer.getName()
+        + "! Total spent: $" + String.format("%.2f", customer.cashSpent()));
 	}
 
 	private void displayMenu() {

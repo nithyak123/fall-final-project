@@ -5,7 +5,7 @@ public class OrderQueue {
 	private Queue<Order> orders;
 	
     public OrderQueue() {
-        this.orders = new ArrayDeque<>();;
+        this.orders = new ArrayDeque<>();
     }
 
 	public void enqueue(Order order) {
