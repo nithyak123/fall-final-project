@@ -50,6 +50,6 @@ public class TransactionHistory {
 	public void printTransactions() {
         for (int i = stack.size() - 1; i >= 0; i--) {
             System.out.println(stack.get(i));
-        }
     }
+}
 }

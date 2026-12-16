@@ -34,12 +34,8 @@ public class Customer {
         }
 
         cashSpent -= history.peek().getPrice();
-        return true;
-    }
-
-	public String getName() { 
-        return name; 
-    }
+        return true; }
+        
 	public OrderQueue getOrderQueue() { 
         return queue; 
     }

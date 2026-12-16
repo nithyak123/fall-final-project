@@ -40,7 +40,7 @@ public class Item implements Buyable{
 
 	@Override
 	public String toString(){
-		return (name + "- $" + String.format("%.2f", price) + ": " + description + "\n");
+		return (name + "- $" + String.format("%.2f", price) + ": " + description);
 	}
 
 
