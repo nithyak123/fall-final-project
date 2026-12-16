@@ -7,7 +7,7 @@ public interface Buyable{
 	 * calculates total cost of buying a given quantity
 	 * @param quantity num of units to buy
 	 * @return total price for that quantity
-	 * @throws IllegalArgumentException if quantity
+	 * @throws IllegalArgumentException if quantity is less than 1
 	 */
 	double buy(int quantity);
 
