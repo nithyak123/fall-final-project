@@ -1,6 +1,19 @@
 # Fall Final Project: E-Commerce Simulation
 
 Nithya Karambakkam and Arie Liang, Period 3 Data Structures & Algorithms
+
+## How to run
+1. Install Java (JDK 8 or newer)
+2. Download or clone this repo and open a terminal in the folder
+3. Compile: `javac *.java`
+4. Run the store: `java App`
+5. Run the tests: `java ECommerceTest`
+
+## Changes from the proposal
+- `tick()` processes one pending order when the user browses, views an item, or opens history, instead of on every menu action. This gives the user a chance to cancel a pending order.
+- There is one `TransactionHistory` stack instead of a separate recent transaction stack. Returned purchases stay in the history and are marked `[RETURNED]`.
+
+## Test results
 ![All 60 tests passing](Pic1.png)
 ![All 60 tests passing](Pic2.png)
 ![All 60 tests passing](Pic3.png)
