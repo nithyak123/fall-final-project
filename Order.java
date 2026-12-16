@@ -17,7 +17,7 @@ public class Order{
 	 * constructor for Order class
 	 * @param item involved in current order
 	 * @param quantity of items in current order
-	 * @throws IllegalArgumentException null item or quantity < 1
+	 * @throws IllegalArgumentException if item is null or quantity is less than 1
 	 */
 	public Order(Item item, int quantity) {
     if (item == null) {
@@ -60,7 +60,7 @@ public class Order{
 
 	/**
 	 * price param getter
-	 * @return price of order
+	 * @return price of one unit of the item
 	 */
 	public double getPrice() { return item.getPrice(); }
 
