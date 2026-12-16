@@ -6,8 +6,15 @@
 public class Item implements Buyable{
 	private final String name;
 	private double price;
-	private String description; 
+	private String description;
 
+	/**
+	 * Item constructor
+	 * @param name title of item
+	 * @param price price of item
+	 * @param description short blurb on item
+	 * @throws IllegalArgumentException blank names or negative prices
+	 */
 	public Item(String name, double price, String description) {
     	if (name == null || name.trim().isEmpty()) {
         	throw new IllegalArgumentException("Please input a valid name");
@@ -20,17 +27,41 @@ public class Item implements Buyable{
     	this.description = description;
 	}
 
+	/**
+	 * name param getter
+	 * @return name of item
+	 */
 	public String getName(){ return name; }
 
+	/**
+	 * price param getter
+	 * @return price of item
+	 */
 	@Override
 	public double getPrice() { return price; }
+
+	/**
+	 * price param setter
+	 * @param price of item
+	 * @throws IllegalArgumentException negative prices
+	 */
 	public void setPrice(double price) {
     	if (price < 0) {
         	throw new IllegalArgumentException("Price must not be negative");
     	}
     	this.price = price;
 	}
+
+	/**
+	 * description param getter
+	 * @return description of item
+	 */
 	public String getDescription() { return description; }
+
+	/**
+	 * description param setter
+	 * @param description of item
+	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
@@ -52,6 +83,10 @@ public class Item implements Buyable{
 		return quantity * price;
 	}
 
+	/**
+	 * formats item as a readable string
+	 * @return item's name, price, and description
+	 */
 	@Override
 	public String toString() {
     return name + " - $" + String.format("%.2f", price) + ": " + description;
