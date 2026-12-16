@@ -8,13 +8,18 @@ public class Order{
 	private int id;
 	private static int nextId = 1; // keep incrementing with every new object creation
 
-	public Order (Item item, int quantity) {
-		this.item = item;
-		if (quantity < 1) throw new IllegalArgumentException("Quantity must be 1+");
-		this.quantity = quantity;
-		timestamp = LocalDateTime.now();
-		id = nextId++;
-	}
+	public Order(Item item, int quantity) {
+    if (item == null) {
+        throw new IllegalArgumentException("Order needs an item");
+    }
+    if (quantity < 1) {
+        throw new IllegalArgumentException("Quantity must be 1+");
+    }
+    this.item = item;
+    this.quantity = quantity;
+    this.timestamp = LocalDateTime.now();
+    this.id = nextId++;
+}
     public int getQuantity() {
 		return quantity;
 	}

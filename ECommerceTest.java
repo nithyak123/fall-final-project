@@ -56,6 +56,9 @@ public class ECommerceTest {
         run("buy(-1) throws IllegalArgumentException", ECommerceTest::itemBuyNegativeThrows);
         run("setters update price and description", ECommerceTest::itemSettersWork);
         run("toString shows name, price and description", ECommerceTest::itemToString);
+        run("negative price throws IllegalArgumentException", ECommerceTest::itemNegativePriceThrows);
+        run("blank name throws IllegalArgumentException", ECommerceTest::itemBlankNameThrows);
+        run("setPrice with negative price throws and keeps old price", ECommerceTest::itemSetNegativePriceThrows);
 
         System.out.println("\n=== Order ===");
         run("constructor stores item and quantity", ECommerceTest::orderConstructorStoresFields);
@@ -63,6 +66,7 @@ public class ECommerceTest {
         run("IDs are unique and increase", ECommerceTest::orderIdsIncrease);
         run("quantity 0 throws IllegalArgumentException", ECommerceTest::orderZeroQuantityThrows);
         run("negative quantity throws IllegalArgumentException", ECommerceTest::orderNegativeQuantityThrows);
+        run("null item throws IllegalArgumentException", ECommerceTest::orderNullItemThrows);
         run("toString shows ID, quantity, item and total", ECommerceTest::orderToString);
 
         System.out.println("\n=== OrderQueue (FIFO) ===");
@@ -103,6 +107,7 @@ public class ECommerceTest {
         System.out.println("\n=== Customer ===");
         run("new customer starts with nothing", ECommerceTest::customerStartsEmpty);
         run("placeOrder queues the order without charging", ECommerceTest::customerPlaceOrder);
+        run("placeOrder(null) returns false and queues nothing", ECommerceTest::customerPlaceNullOrder);
         run("executeOrder moves the order into history and charges", ECommerceTest::customerExecute);
         run("executeOrder processes orders first-in, first-out", ECommerceTest::customerExecuteIsFifo);
         run("executeOrder with no pending orders returns null", ECommerceTest::customerExecuteEmpty);
@@ -262,6 +267,37 @@ public class ECommerceTest {
         check("contains description", text.contains("deep blue"));
     }
 
+    /** Edge case: an item cannot have a negative price. */
+    private static void itemNegativePriceThrows() {
+        try {
+            new Item("Bad", -5, "Negative price");
+            check("negative price should throw", false);
+        } catch (IllegalArgumentException e) {
+            // expected
+        }
+    }
+
+    /** Edge case: an item must have a name that isn't blank. */
+    private static void itemBlankNameThrows() {
+        try {
+            new Item("   ", 5, "No name");
+            check("blank name should throw", false);
+        } catch (IllegalArgumentException e) {
+            // expected
+        }
+    }
+
+    /** Edge case: setPrice rejects a negative price and leaves the old price in place. */
+    private static void itemSetNegativePriceThrows() {
+        try {
+            cheese.setPrice(-1);
+            check("setPrice(-1) should throw", false);
+        } catch (IllegalArgumentException e) {
+            // expected
+        }
+        checkEquals("price unchanged", 80, cheese.getPrice());
+    }
+
     // ------------------------------------------------------------------
     // Order
     // ------------------------------------------------------------------
@@ -305,6 +341,16 @@ public class ECommerceTest {
         try {
             new Order(cheese, -5);
             check("quantity -5 should throw", false);
+        } catch (IllegalArgumentException e) {
+            // expected
+        }
+    }
+
+    /** Edge case: an order must have an item. */
+    private static void orderNullItemThrows() {
+        try {
+            new Order(null, 1);
+            check("null item should throw", false);
         } catch (IllegalArgumentException e) {
             // expected
         }
@@ -585,6 +631,12 @@ public class ECommerceTest {
         check("placeOrder returns true", customer.placeOrder(new Order(cheese, 1)));
         check("one pending order", customer.getOrderQueue().size() == 1);
         checkEquals("nothing charged yet", 0, customer.cashSpent());
+    }
+
+    /** Edge case: a null order is rejected without changing the queue. */
+    private static void customerPlaceNullOrder() {
+        check("placeOrder(null) returns false", !customer.placeOrder(null));
+        check("queue still empty", customer.getOrderQueue().isEmpty());
     }
 
     /** Executing an order moves it from the queue to the history and charges for it. */
