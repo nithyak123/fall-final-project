@@ -8,6 +8,10 @@ public class Customer {
 	private TransactionHistory history;
 	private double cashSpent;
 
+    /**
+     * Customer constructor
+     * @param name of customer
+     */
 	public Customer(String name) {
         this.name = name;
         this.queue = new OrderQueue();
@@ -15,6 +19,11 @@ public class Customer {
         this.cashSpent = 0.0;
     }
 
+    /**
+     * Customer placed order is added to queue
+     * @param order customer placed
+     * @return true if order placed successful, false if not
+     */
 	public boolean placeOrder(Order order) {
         if (order == null) {
             return false;
@@ -22,9 +31,20 @@ public class Customer {
         queue.enqueue(order);
         return true;
     }
+
+    /**
+     * cancels pending order by ID
+     * @param orderId order identified by unique id
+     * @return order cancelled by user
+     */
 	public boolean cancelOrder(int orderId) { 
         return queue.cancel(orderId);
     }
+
+    /**
+     * execute order customer placed and adds new transaction onto history stack
+     * @return new transaction completed
+     */
 	public Transaction executeOrder() {
         if (queue.isEmpty()){
             return null;
@@ -35,28 +55,57 @@ public class Customer {
         cashSpent += transaction.getPrice();
         return transaction;
     }
-	public boolean returnLastItem() { 
+
+    /**
+     * returns the customer's most recent purchase and refunds its price
+     * @return true if item was returned, false if not
+     */
+	public boolean returnLastItem() {
         if (!history.returnRecent()){
             return false;
         }
 
         cashSpent -= history.peek().getPrice();
         return true; }
-        
-	public OrderQueue getOrderQueue() { 
-        return queue; 
+
+    /**
+     * order queue param getter
+     * @return queue of pending orders
+     */
+	public OrderQueue getOrderQueue() {
+        return queue;
     }
-	public TransactionHistory getTransactionHistory() { 
-        return history; 
+
+    /**
+     * transaction history param getter
+     * @return history of completed transactions
+     */
+	public TransactionHistory getTransactionHistory() {
+        return history;
     }
+
+    /**
+     * name param getter
+     * @return name of customer
+     */
     public String getName() {
-    return name;
+        return name;
     }
-	public double cashSpent() { 
+
+    /**
+     * cashSpent param getter
+     * @return total cash spent, minus returns
+     */
+	public double cashSpent() {
         return cashSpent;
     }
-	public String toString() { 
-        return (name + " - $" + String.format("%.2f", cashSpent)); 
+
+    /**
+     * formats customer as a readable string
+     * @return customer name and total cash spent
+     */
+	public String toString() {
+        return (name + " - $" + String.format("%.2f", cashSpent));
     }
 
 }
