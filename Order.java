@@ -1,6 +1,11 @@
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * A requests to buy a quantity of an individual item
+ * Each order gets a unique ID and a timestamp of creation
+ */
+
 public class Order{
 	private Item item;
 	private int quantity;

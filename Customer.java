@@ -1,3 +1,7 @@
+/**
+ * A shopper who can place, cancel, and return orders
+ * Keeps track of pending orders, transaction history and total money spent
+ */
 public class Customer {
 	private String name;
     private OrderQueue queue; 

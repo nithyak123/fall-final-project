@@ -1,5 +1,10 @@
 import java.util.Scanner;
 
+/**
+ * Runs e-commerce simulation
+ * Sets up shop, displays menu, takes in and reads user input, processes pending orders, handles user actions
+ */
+
 public class App {
 	private Customer customer;
 	private Item[] shop;

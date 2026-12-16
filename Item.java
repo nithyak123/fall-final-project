@@ -1,3 +1,8 @@
+/**
+ * A product sold in the store
+ * Each product includes a name, price, and description
+ */
+
 public class Item implements Buyable{
 	private final String name;
 	private double price;

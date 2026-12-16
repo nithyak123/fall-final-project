@@ -1,6 +1,12 @@
 import java.util.ArrayDeque;
 import java.util.Queue;
 
+/**
+ * Holds a customer's pending orders in a queue (FIFO)
+ * so the oldest order is processed first
+ * Pending orders can be cancelled by ID
+ */
+
 public class OrderQueue {
 	private Queue<Order> orders;
 	

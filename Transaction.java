@@ -1,6 +1,10 @@
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * A completed order
+ * Stores price paid at time of purchase and whether purchase has been returned or not
+ */
 
 public class Transaction {
 	private Order order;

@@ -1,5 +1,10 @@
 import java.util.Stack;
 
+/**
+ * Holds customer completed transactions in a stack (LIFO)
+ * Most recent purchase is on top and is the one that can be returned
+ */
+
 public class TransactionHistory {
 	private Stack<Transaction> stack;
 	
