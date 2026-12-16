@@ -12,7 +12,7 @@ public class App {
 				new Item("Jelly Bean", 2, "Rounded object in colors of the rainbow"),
 				new Item("Donut hole", 34, "Made from sunshine and rain from dusk time")
 		};
-		System.out.println("Enter your name:");
+		System.out.print("Enter your name:");
 		customer = new Customer(input.nextLine().trim());
 	}
 
@@ -62,8 +62,8 @@ public class App {
 	}
 
 	private void displayMenu() {
-		System.out.println("1. Browse 2. View Item 3. Buy 4. Pending Orders");
-		System.out.println("5. Cancel order 6. History 7. Return last 8. Quit");
+		System.out.println("\n1. Browse \n2. View Item \n3. Buy \n4. Pending Orders");
+		System.out.println("5. Cancel order \n6. History \n7. Return last \n8. Quit");
 	}
 
 	private int readInt(String p) {
@@ -111,6 +111,7 @@ public class App {
 	}
 
 	private void browse(){
+		System.out.println();
 		for (int i = 0; i<shop.length; i++){
 			System.out.println((i+1) + ". " + shop[i].getName());
 		}
