@@ -70,7 +70,7 @@ public class Item implements Buyable{
 	/**
 	 * calculates price of buyer buying items
 	 * @param quantity the number of this item you would like to purchase
-	 * @throws IllegalArgumentException if quantity < 1
+	 * @throws IllegalArgumentException if quantity is less than 1
 	 * @return total price of items considering if user buying more than 1
 	 *
 	 */
